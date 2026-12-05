@@ -205,7 +205,7 @@ export const faqs = [
   },
   {
     q: "Will I get a certificate?",
-    a: "Yes. Graduates receive a tamper-proof, blockchain-anchored certificate that anyone can verify instantly with a QR scan.",
+    a: "Yes — for both 1-month ₹499 tracks and 6-month cohorts. After you ship your capstone and pass Senpai code review, you receive a tamper-proof, blockchain-anchored completion certificate that anyone can verify via QR scan.",
   },
   {
     q: "Will I get spam calls after applying?",

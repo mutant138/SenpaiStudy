@@ -195,7 +195,7 @@ const dojoSpecs = [
   "Mon–Fri • 8–10 PM IST",
   "Tamil & English",
   "Capped Clan Size",
-  "QR-Verified Cert",
+  "Verified Certificate",
 ];
 
 function Hero() {

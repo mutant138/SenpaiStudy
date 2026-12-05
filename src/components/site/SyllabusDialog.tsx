@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import { X, Terminal, CheckCircle2, Clock, Sparkles, ArrowRight, Wrench } from "lucide-react";
+import { X, Terminal, CheckCircle2, Clock, Sparkles, ArrowRight, Wrench, Award } from "lucide-react";
 import type { CourseModule } from "./CourseData";
 import { selectTrackAndEnroll } from "@/lib/trackSelection";
 
@@ -136,18 +136,26 @@ export default function SyllabusDialog({ course, onClose }: SyllabusDialogProps)
             </div>
 
             {/* Meta Grid */}
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl border border-border/80 bg-secondary/30 p-3.5">
                 <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-widest text-accent uppercase">
                   <Clock className="h-3.5 w-3.5" /> Live Schedule
                 </span>
-                <p className="mt-1 text-sm font-semibold">Mon–Fri • 8:00 PM – 10:00 PM IST</p>
+                <p className="mt-1 text-sm font-semibold">Mon–Fri • 8–10 PM IST</p>
+              </div>
+              <div className="rounded-2xl border border-border/80 bg-secondary/30 p-3.5">
+                <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-widest text-accent uppercase">
+                  <Award className="h-3.5 w-3.5" /> Certification
+                </span>
+                <p className="mt-1 text-sm font-semibold">QR-Verified Certificate</p>
               </div>
               <div className="rounded-2xl border border-border/80 bg-secondary/30 p-3.5">
                 <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-widest text-accent uppercase">
                   <Wrench className="h-3.5 w-3.5" /> Prerequisites
                 </span>
-                <p className="mt-1 text-sm text-muted-foreground">{course.pre}</p>
+                <p className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">
+                  {course.pre}
+                </p>
               </div>
             </div>
 
@@ -209,7 +217,9 @@ export default function SyllabusDialog({ course, onClose }: SyllabusDialogProps)
           <div className="flex flex-col items-center justify-between gap-3 border-t border-border/80 bg-card/95 px-6 py-4 backdrop-blur-md sm:flex-row">
             <div className="text-center sm:text-left">
               <p className="font-display text-sm font-black">₹0 Upfront • 2 Free Live Demos</p>
-              <p className="text-xs text-muted-foreground">Pay ₹499 only if you love the live sessions.</p>
+              <p className="text-xs text-muted-foreground">
+                Pay ₹499 only if you love the live sessions • Includes verified certificate.
+              </p>
             </div>
             <button
               type="button"

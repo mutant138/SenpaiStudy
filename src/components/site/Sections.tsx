@@ -15,6 +15,7 @@ import {
   AlertCircle,
   BookOpen,
   Terminal,
+  Award,
 } from "lucide-react";
 import { scrollTo } from "./Navbar";
 import { ROADMAP_PHASES, SPECIALIZED_TRACKS } from "./CourseData";
@@ -142,7 +143,7 @@ export function Roadmap() {
             The <span className="neon-text">Foundation Roadmap</span>
           </>
         }
-        sub="Seven one-month tracks, ₹499 each. Inspect any 4-week syllabus, attend 2 demos free, and pick your path."
+        sub="Seven one-month tracks, ₹499 each. Inspect any 4-week syllabus, attend 2 demos free, and earn a QR-verified certificate."
       />
 
       {/* Interactive Category Filter */}
@@ -267,8 +268,8 @@ export function Roadmap() {
         </div>
       </div>
 
-      {/* Timings, Placement Support & Disclaimer Strip */}
-      <div className="mx-auto mt-14 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Timings, Certification, Placement Support & Disclaimer Strip */}
+      <div className="mx-auto mt-14 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <Reveal delay={0.05}>
           <article className="glass glow-hover flex h-full flex-col justify-between rounded-3xl p-6">
             <div>
@@ -313,8 +314,30 @@ export function Roadmap() {
           </article>
         </Reveal>
 
+        <Reveal delay={0.12}>
+          <article className="glass glow-hover flex h-full flex-col justify-between rounded-3xl p-6">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl neon-surface">
+                  <Award className="h-5 w-5 text-primary-foreground" />
+                </span>
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] font-bold tracking-widest text-accent uppercase">
+                    Verified Credential
+                  </span>
+                  <h4 className="font-display text-sm font-black">Completion Certificate</h4>
+                </div>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                Finish your capstone &amp; code review in any 1-month track or 6-month cohort to earn
+                a tamper-proof, QR-verifiable certificate.
+              </p>
+            </div>
+          </article>
+        </Reveal>
+
         <Reveal delay={0.15}>
-          <article className="glass glow-hover flex h-full flex-col justify-between rounded-3xl border border-border/80 p-6 sm:col-span-2 lg:col-span-1">
+          <article className="glass glow-hover flex h-full flex-col justify-between rounded-3xl border border-border/80 p-6">
             <div>
               <div className="flex items-center gap-3">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-secondary/80 text-muted-foreground">
@@ -501,10 +524,11 @@ export function Cohorts() {
           </span>
           <div className="min-w-0">
             <h4 className="font-display text-lg font-black">
-              Tamper-Proof, Blockchain-Verified Credential
+              Tamper-Proof, Blockchain-Verified Certification
             </h4>
             <p className="mt-2 text-sm text-muted-foreground">
-              Every graduate receives a blockchain-anchored certificate verifiable via direct QR scan.
+              Every 1-month track &amp; 6-month cohort graduate receives a blockchain-anchored
+              completion certificate verifiable via direct QR scan.
             </p>
           </div>
         </div>

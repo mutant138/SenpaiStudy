@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type FocusEvent, type SyntheticEvent } from "react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
-import { Sparkles, Loader2, CheckCircle2, ShieldCheck, CalendarClock } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle2, ShieldCheck, CalendarClock, Award } from "lucide-react";
 import {
   ALL_TRACKS,
   COHORT_TRACKS,
@@ -181,6 +181,9 @@ export default function AdmissionForm() {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 bg-accent/10 px-3 py-1.5 font-semibold text-accent">
             <ShieldCheck className="h-3.5 w-3.5" /> Final Class: ATS Resume &amp; Interview Prep
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 font-semibold text-foreground">
+            <Award className="h-3.5 w-3.5 text-accent" /> QR-Verified Completion Certificate
           </span>
         </div>
 
