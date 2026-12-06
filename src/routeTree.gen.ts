@@ -10,43 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcademyRouteImport } from './routes/academy'
+import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as AcademyIndexRouteImport } from './routes/academy/index'
+import { Route as AcademySlugRouteImport } from './routes/academy/$slug'
+import { Route as CoursesIndexRouteImport } from './routes/courses/index'
+import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
+import { Route as VerifyIndexRouteImport } from './routes/verify/index'
+import { Route as VerifyCertIdRouteImport } from './routes/verify/$certId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyRoute = AcademyRouteImport.update({
-  id: '/academy',
-  path: '/academy',
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyIndexRoute = AcademyIndexRouteImport.update({
+  id: '/academy/',
+  path: '/academy/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademySlugRoute = AcademySlugRouteImport.update({
+  id: '/academy/$slug',
+  path: '/academy/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesIndexRoute = CoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesSlugRoute = CoursesSlugRouteImport.update({
+  id: '/courses/$slug',
+  path: '/courses/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyIndexRoute = VerifyIndexRouteImport.update({
+  id: '/verify/',
+  path: '/verify/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyCertIdRoute = VerifyCertIdRouteImport.update({
+  id: '/verify/$certId',
+  path: '/verify/$certId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/academy': typeof AcademyRoute
+  '/tools': typeof ToolsRoute
+  '/academy/$slug': typeof AcademySlugRoute
+  '/courses/$slug': typeof CoursesSlugRoute
+  '/verify/$certId': typeof VerifyCertIdRoute
+  '/academy/': typeof AcademyIndexRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/verify/': typeof VerifyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/academy': typeof AcademyRoute
+  '/tools': typeof ToolsRoute
+  '/academy/$slug': typeof AcademySlugRoute
+  '/courses/$slug': typeof CoursesSlugRoute
+  '/verify/$certId': typeof VerifyCertIdRoute
+  '/academy': typeof AcademyIndexRoute
+  '/courses': typeof CoursesIndexRoute
+  '/verify': typeof VerifyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/academy': typeof AcademyRoute
+  '/tools': typeof ToolsRoute
+  '/academy/$slug': typeof AcademySlugRoute
+  '/courses/$slug': typeof CoursesSlugRoute
+  '/verify/$certId': typeof VerifyCertIdRoute
+  '/academy/': typeof AcademyIndexRoute
+  '/courses/': typeof CoursesIndexRoute
+  '/verify/': typeof VerifyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/academy'
+  fullPaths:
+    | '/'
+    | '/tools'
+    | '/academy/$slug'
+    | '/courses/$slug'
+    | '/verify/$certId'
+    | '/academy/'
+    | '/courses/'
+    | '/verify/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/academy'
-  id: '__root__' | '/' | '/academy'
+  to:
+    | '/'
+    | '/tools'
+    | '/academy/$slug'
+    | '/courses/$slug'
+    | '/verify/$certId'
+    | '/academy'
+    | '/courses'
+    | '/verify'
+  id:
+    | '__root__'
+    | '/'
+    | '/tools'
+    | '/academy/$slug'
+    | '/courses/$slug'
+    | '/verify/$certId'
+    | '/academy/'
+    | '/courses/'
+    | '/verify/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AcademyRoute: typeof AcademyRoute
+  ToolsRoute: typeof ToolsRoute
+  AcademySlugRoute: typeof AcademySlugRoute
+  CoursesSlugRoute: typeof CoursesSlugRoute
+  VerifyCertIdRoute: typeof VerifyCertIdRoute
+  AcademyIndexRoute: typeof AcademyIndexRoute
+  CoursesIndexRoute: typeof CoursesIndexRoute
+  VerifyIndexRoute: typeof VerifyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +143,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academy': {
-      id: '/academy'
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/': {
+      id: '/academy/'
       path: '/academy'
-      fullPath: '/academy'
-      preLoaderRoute: typeof AcademyRouteImport
+      fullPath: '/academy/'
+      preLoaderRoute: typeof AcademyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/$slug': {
+      id: '/academy/$slug'
+      path: '/academy/$slug'
+      fullPath: '/academy/$slug'
+      preLoaderRoute: typeof AcademySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/': {
+      id: '/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof CoursesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/$slug': {
+      id: '/courses/$slug'
+      path: '/courses/$slug'
+      fullPath: '/courses/$slug'
+      preLoaderRoute: typeof CoursesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify/': {
+      id: '/verify/'
+      path: '/verify'
+      fullPath: '/verify/'
+      preLoaderRoute: typeof VerifyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify/$certId': {
+      id: '/verify/$certId'
+      path: '/verify/$certId'
+      fullPath: '/verify/$certId'
+      preLoaderRoute: typeof VerifyCertIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AcademyRoute: AcademyRoute,
+  ToolsRoute: ToolsRoute,
+  AcademySlugRoute: AcademySlugRoute,
+  CoursesSlugRoute: CoursesSlugRoute,
+  VerifyCertIdRoute: VerifyCertIdRoute,
+  AcademyIndexRoute: AcademyIndexRoute,
+  CoursesIndexRoute: CoursesIndexRoute,
+  VerifyIndexRoute: VerifyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

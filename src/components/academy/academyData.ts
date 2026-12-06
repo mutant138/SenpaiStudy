@@ -13,7 +13,7 @@ export interface AcademyTopic {
     overview: string;
     sections: {
       heading: string;
-      content: string;
+      content?: string;
       codeOrDiagram?: string;
       tableData?: {
         headers: string[];

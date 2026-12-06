@@ -24,9 +24,11 @@ const academyJsonLd = {
       itemListElement: ACADEMY_TOPICS.map((topic, index) => ({
         "@type": "ListItem",
         position: index + 1,
+        url: `${SITE_URL}/academy/${topic.id}`,
         item: {
           "@type": "Article",
           name: topic.title,
+          url: `${SITE_URL}/academy/${topic.id}`,
           description: topic.shortSummary,
           author: {
             "@type": "Organization",
@@ -38,7 +40,7 @@ const academyJsonLd = {
   ],
 };
 
-export const Route = createFileRoute("/academy")({
+export const Route = createFileRoute("/academy/")({
   head: () => ({
     meta: [
       {

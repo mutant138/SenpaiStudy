@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Menu, X, GraduationCap } from "lucide-react";
+import { Menu, X, GraduationCap, Wrench } from "lucide-react";
 import logoImg from "@/assets/logo.png";
 import { scrollToSection } from "@/lib/trackSelection";
 
@@ -142,6 +142,13 @@ export default function Navbar() {
             })}
 
             <a
+              href="/tools"
+              className="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary/50 px-3 py-2 text-sm font-bold text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              <Wrench className="h-3.5 w-3.5 text-accent" /> Tools
+            </a>
+
+            <a
               href="/academy"
               className="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-sm font-bold text-accent transition-colors hover:bg-accent/20"
             >
@@ -191,6 +198,13 @@ export default function Navbar() {
                 {l.label}
               </button>
             ))}
+            <a
+              href="/tools"
+              onClick={() => setOpen(false)}
+              className="mb-1 flex items-center gap-2 rounded-lg bg-secondary/60 px-3 py-3 text-sm font-bold text-foreground hover:bg-secondary"
+            >
+              <Wrench className="h-4 w-4 text-accent" /> Free Dojo Tools (CIDR &amp; Nmap)
+            </a>
             <a
               href="/academy"
               onClick={() => setOpen(false)}

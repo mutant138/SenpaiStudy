@@ -2,6 +2,7 @@ import type { TrackOption } from "@/lib/trackSelection";
 
 export interface CourseModule {
   id: string;
+  slug: string;
   n: string;
   title: string;
   meta: string;
@@ -28,6 +29,7 @@ export interface CourseModule {
 export const ROADMAP_PHASES: CourseModule[] = [
   {
     id: "phase-1",
+    slug: "web-fundamentals",
     n: "Phase 1",
     title: "Web Fundamentals",
     meta: "1 Month • ₹499",
@@ -92,6 +94,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
   },
   {
     id: "phase-2",
+    slug: "react-firebase",
     n: "Phase 2",
     title: "Modern Frontend & BaaS",
     meta: "1 Month • ₹499",
@@ -156,6 +159,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
   },
   {
     id: "phase-3",
+    slug: "node-express-mongo",
     n: "Phase 3",
     title: "Backend & Database Mastery",
     meta: "1 Month • ₹499",
@@ -220,6 +224,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
   },
   {
     id: "phase-4",
+    slug: "gen-ai-rag",
     n: "Phase 4",
     title: "Gen AI & RAG Mastery",
     meta: "1 Month • ₹499",
@@ -285,6 +290,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
   },
   {
     id: "phase-5",
+    slug: "blockchain-solidity",
     n: "Phase 5",
     title: "Blockchain & Solidity Mastery",
     meta: "1 Month • ₹499",
@@ -350,6 +356,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
   },
   {
     id: "phase-6",
+    slug: "rust-language-mastery",
     n: "Phase 6",
     title: "Rust Language Mastery",
     meta: "1 Month • ₹499",
@@ -415,6 +422,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
   },
   {
     id: "phase-7",
+    slug: "networking-kali-linux",
     n: "Phase 7",
     title: "Networking & Kali Linux Mastery",
     meta: "1 Month • ₹499",
@@ -484,6 +492,7 @@ export const ROADMAP_PHASES: CourseModule[] = [
 export const SPECIALIZED_TRACKS: CourseModule[] = [
   {
     id: "track-a",
+    slug: "web3-blockchain-engineering",
     n: "Track A",
     title: "Web3 & Blockchain Engineering",
     meta: "₹0 Upfront • Pay after 2 Demos",
@@ -507,6 +516,7 @@ export const SPECIALIZED_TRACKS: CourseModule[] = [
   },
   {
     id: "track-b",
+    slug: "generative-ai-autonomous-systems",
     n: "Track B",
     title: "Generative AI & Autonomous Systems",
     meta: "₹0 Upfront • Pay after 2 Demos",
@@ -529,6 +539,12 @@ export const SPECIALIZED_TRACKS: CourseModule[] = [
     syllabus: ROADMAP_PHASES[3]?.syllabus ?? [],
   },
 ];
+
+export const ALL_COURSE_MODULES: CourseModule[] = [...ROADMAP_PHASES, ...SPECIALIZED_TRACKS];
+
+export function findCourseBySlug(slug: string): CourseModule | undefined {
+  return ALL_COURSE_MODULES.find((c) => c.slug === slug || c.id === slug);
+}
 
 export const HERO_LABS = [
   {

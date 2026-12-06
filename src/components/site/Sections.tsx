@@ -518,19 +518,27 @@ export function Cohorts() {
         ))}
       </div>
       <Reveal delay={0.15}>
-        <div className="glass mx-auto mt-8 grid max-w-6xl grid-cols-[auto_minmax(0,1fr)] items-center gap-5 rounded-3xl p-7 shadow-[var(--shadow-cyan)]">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl neon-surface">
-            <QrCode className="h-7 w-7 text-primary-foreground" />
-          </span>
-          <div className="min-w-0">
-            <h4 className="font-display text-lg font-black">
-              Tamper-Proof, Blockchain-Verified Certification
-            </h4>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Every 1-month track &amp; 6-month cohort graduate receives a blockchain-anchored
-              completion certificate verifiable via direct QR scan.
-            </p>
+        <div className="glass mx-auto mt-8 flex max-w-6xl flex-col items-start justify-between gap-5 rounded-3xl p-7 shadow-[var(--shadow-cyan)] sm:flex-row sm:items-center">
+          <div className="flex items-center gap-5">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl neon-surface">
+              <QrCode className="h-7 w-7 text-primary-foreground" />
+            </span>
+            <div className="min-w-0">
+              <h4 className="font-display text-lg font-black">
+                Tamper-Proof, Blockchain-Verified Certification
+              </h4>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Every 1-month track &amp; 6-month cohort graduate receives a blockchain-anchored
+                completion certificate verifiable via direct QR scan.
+              </p>
+            </div>
           </div>
+          <a
+            href="/verify"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 font-mono text-xs font-bold text-accent transition-colors hover:bg-accent/20"
+          >
+            Verify Certificate →
+          </a>
         </div>
       </Reveal>
     </section>
@@ -718,6 +726,18 @@ export function Footer() {
               {l.label}
             </button>
           ))}
+          <a href="/courses" className="text-xs font-semibold text-accent hover:underline">
+            All Syllabi
+          </a>
+          <a href="/tools" className="text-xs font-semibold text-accent hover:underline">
+            Dojo Tools
+          </a>
+          <a href="/verify" className="text-xs font-semibold text-accent hover:underline">
+            Verify Cert
+          </a>
+          <a href="/academy" className="text-xs font-semibold text-accent hover:underline">
+            Academy
+          </a>
         </div>
       </div>
       <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-6 text-xs text-muted-foreground">

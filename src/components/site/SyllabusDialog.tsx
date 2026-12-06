@@ -218,7 +218,10 @@ export default function SyllabusDialog({ course, onClose }: SyllabusDialogProps)
             <div className="text-center sm:text-left">
               <p className="font-display text-sm font-black">₹0 Upfront • 2 Free Live Demos</p>
               <p className="text-xs text-muted-foreground">
-                Pay ₹499 only if you love the live sessions • Includes verified certificate.
+                Pay ₹499 only if you love the live sessions •{" "}
+                <a href={`/courses/${course.slug}`} className="font-mono text-accent underline">
+                  Open full page
+                </a>
               </p>
             </div>
             <button

@@ -62,7 +62,7 @@ export default function AcademyHub() {
   function handleShare(topic: AcademyTopic) {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(
-        `${window.location.origin}/academy#${topic.id}`
+        `${window.location.origin}/academy/${topic.id}`
       );
       toast.success("Link copied to clipboard!", {
         description: `Direct share link for: ${topic.title}`,
@@ -225,20 +225,29 @@ export default function AcademyHub() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between gap-2">
                   <span className="inline-flex cursor-pointer items-center gap-2 text-xs font-black tracking-wider text-foreground group-hover:text-accent transition-colors">
-                    Explore Deep Dive <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    Quick Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleShare(topic);
-                    }}
-                    title="Share topic link"
-                    className="cursor-pointer rounded-lg p-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-                  >
-                    <Share2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <a
+                      href={`/academy/${topic.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="rounded-lg border border-border/80 bg-secondary/50 px-2.5 py-1 font-mono text-[11px] font-bold text-accent hover:border-accent"
+                    >
+                      Full Page ↗
+                    </a>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleShare(topic);
+                      }}
+                      title="Share topic link"
+                      className="cursor-pointer rounded-lg p-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                    >
+                      <Share2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -336,9 +345,11 @@ export default function AcademyHub() {
                     <h3 className="font-display text-lg font-bold sm:text-xl text-foreground">
                       {sec.heading}
                     </h3>
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                      {sec.content}
-                    </p>
+                    {sec.content && (
+                      <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                        {sec.content}
+                      </p>
+                    )}
 
                     {sec.codeOrDiagram && (
                       <div className="mt-4 overflow-x-auto rounded-2xl border border-border bg-black/70 p-4 font-mono text-xs leading-relaxed text-accent">

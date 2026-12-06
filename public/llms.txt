@@ -14,30 +14,23 @@
 - **Placement Support**: Final class dedicated to ATS-cracking resume building, portfolio curation, and tech interview preparation.
 - **Placement Policy**: Transparent disclaimer — no fake placement guarantees; real engineering merit and interview prep.
 - **Communication Policy**: WhatsApp and Telegram only. Zero cold calls.
-- **Credentials**: Tamper-proof, blockchain-anchored completion certificates verifiable via direct QR scan for both 1-month tracks and 6-month cohorts.
+- **Credentials**: Tamper-proof, blockchain-anchored completion certificates verifiable via QR scan at https://studysenpai.sigmaix.io/verify
 
 ## Foundation Roadmap (₹499 per 1-month phase)
-- **Phase 1 — Web Fundamentals**: HTML5, Modern CSS, JavaScript ES6+, DOM Manipulation. Zero experience required.
-- **Phase 2 — Modern Frontend & BaaS**: React.js, State Management, Firebase Auth & Cloud Firestore.
-- **Phase 3 — Backend & Database Mastery**: Node.js, Express.js, MongoDB, REST APIs, Authentication & Security.
-- **Phase 4 — Gen AI & RAG Mastery**: LLM APIs (OpenAI & Gemini), Vector DBs (Chroma/Pinecone), Custom Knowledge-Base RAG, LangChain & Autonomous AI Agents.
-- **Phase 5 — Blockchain & Solidity Mastery**: Solidity, EVM Architecture, ERC-20 & ERC-721 (NFT) Contracts, OpenZeppelin, Hardhat Testing & Testnet Deployment, Ethers.js / Web3 dApp Integration.
-- **Phase 6 — Rust Language Mastery**: Ownership & Borrowing, Lifetimes, Traits & Generics, Fearless Concurrency, Tokio Async, Axum REST APIs & High-Speed CLI Tooling.
-- **Phase 7 — Networking & Kali Linux Mastery**: TCP/IP & Subnetting, Kali Linux Workbench, Nmap & Wireshark Packet Analysis, Netcat Sockets, DNS & TLS 1.3, Nginx Reverse Proxies, Firewalls & Network Hardening (ethical local-lab & defense-first).
+- **Phase 1 — Web Fundamentals** (https://studysenpai.sigmaix.io/courses/web-fundamentals): HTML5, Modern CSS, JavaScript ES6+, DOM Manipulation.
+- **Phase 2 — Modern Frontend & BaaS** (https://studysenpai.sigmaix.io/courses/react-firebase): React.js, State Management, Firebase Auth & Cloud Firestore.
+- **Phase 3 — Backend & Database Mastery** (https://studysenpai.sigmaix.io/courses/node-express-mongo): Node.js, Express.js, MongoDB, REST APIs, Authentication & Security.
+- **Phase 4 — Gen AI & RAG Mastery** (https://studysenpai.sigmaix.io/courses/gen-ai-rag): LLM APIs, Vector DBs, RAG Pipelines, LangChain & Autonomous Agents.
+- **Phase 5 — Blockchain & Solidity Mastery** (https://studysenpai.sigmaix.io/courses/blockchain-solidity): Solidity, EVM, ERC-20 & ERC-721, OpenZeppelin, Hardhat & Web3 dApps.
+- **Phase 6 — Rust Language Mastery** (https://studysenpai.sigmaix.io/courses/rust-language-mastery): Ownership, Lifetimes, Traits & Generics, Fearless Concurrency, Tokio Async, Axum APIs & CLI Tooling.
+- **Phase 7 — Networking & Kali Linux Mastery** (https://studysenpai.sigmaix.io/courses/networking-kali-linux): TCP/IP, Subnetting, Kali Linux Workbench, Nmap & Wireshark, DNS/TLS 1.3, Nginx Reverse Proxies & UFW Hardening.
 
-## Advanced Tracks (₹499 per phase)
-- **Track A — Web3 & Blockchain Engineering**: Solidity, Smart Contracts, Hardhat, Contract Deployment, Testnets, ERC Tokens, OpenZeppelin.
-- **Track B — Generative AI & Autonomous Systems**: RAG Frameworks, LLM Application Building, Local LLMs, Cloud LLMs, Agentic Tools (OpenClaw).
-
-## Flagship 6-Month Cohorts (Live Now)
-- 6-Month Full Stack MERN Clan
-- 6-Month Gen AI Full Stack Clan
-- 6-Month Web3 Full Stack Clan
-
-## Free Community & Resources
-- **Academy Vault**: https://studysenpai.sigmaix.io/academy (Free visual guides on CPU processing, x86 vs ARM architecture, DNS & TCP internet routing, Stack vs Heap memory, and browser rendering engines)
-- **Telegram Squad**: https://t.me/+E0V2bpCg3LUzYjZl (Free study roadmaps, cheat sheets, open-source project support)
-- **WhatsApp Broadcast Channel**: https://whatsapp.com/channel/0029VbDhrSV3mFY7c5rblX2V (Clan announcements & study material alerts)
+## Free Engineering Tools & CS Vault
+- **Free Dojo Tools** (https://studysenpai.sigmaix.io/tools): IPv4 CIDR & Subnet Calculator, Safe Kali Nmap & DNS Command Builder, and 60-Second Engineering Track Finder.
+- **Academy Vault** (https://studysenpai.sigmaix.io/academy): Free visual guides covering CPU Processing (/academy/how-cpus-work), x86 vs ARM (/academy/x86-vs-arm-architecture), Internet Routing (/academy/how-internet-works), Stack vs Heap Memory (/academy/programming-memory-execution), Browser Rendering (/academy/how-browser-rendering-works), and OS Syscalls (/academy/operating-systems-processes-threads).
+- **QR Credential Verification**: https://studysenpai.sigmaix.io/verify
+- **Telegram Squad**: https://t.me/+E0V2bpCg3LUzYjZl
+- **WhatsApp Broadcast Channel**: https://whatsapp.com/channel/0029VbDhrSV3mFY7c5rblX2V
 
 ## Admissions & Contact
-Students can reserve seats via the admission form on the homepage: https://studysenpai.sigmaix.io/#join
+Students can reserve seats via https://studysenpai.sigmaix.io/#join

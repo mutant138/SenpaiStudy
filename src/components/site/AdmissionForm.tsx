@@ -1,11 +1,22 @@
 import { useId, useRef, useState, type FocusEvent, type SyntheticEvent } from "react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
-import { Sparkles, Loader2, CheckCircle2, ShieldCheck, CalendarClock, Award } from "lucide-react";
+import {
+  Sparkles,
+  Loader2,
+  CheckCircle2,
+  ShieldCheck,
+  CalendarClock,
+  Award,
+  Users,
+  Copy,
+  MessageCircle,
+} from "lucide-react";
 import {
   ALL_TRACKS,
   COHORT_TRACKS,
   ONE_MONTH_TRACKS,
+  buildSquadInviteUrl,
   useSelectedTrack,
 } from "@/lib/trackSelection";
 
@@ -47,7 +58,7 @@ function validateField(key: FieldKey, value: string): string {
 export default function AdmissionForm() {
   const formId = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const [selectedTrack, setSelectedTrack] = useSelectedTrack();
+  const [selectedTrack, setSelectedTrack, squadInviter] = useSelectedTrack();
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [sent, setSent] = useState<{ name: string; track: string; language: string } | null>(null);
@@ -186,6 +197,17 @@ export default function AdmissionForm() {
             <Award className="h-3.5 w-3.5 text-accent" /> QR-Verified Completion Certificate
           </span>
         </div>
+
+        {/* Invited by Squad Banner */}
+        {squadInviter && (
+          <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 text-xs">
+            <Users className="h-4 w-4 shrink-0 text-accent" />
+            <span className="text-foreground">
+              Joining via <span className="font-bold text-accent">{squadInviter}&apos;s squad invite</span>{" "}
+              — your track is pre-selected below.
+            </span>
+          </div>
+        )}
 
         {/* Selected Track Live Banner */}
         {selectedTrack && (
@@ -481,6 +503,47 @@ export default function AdmissionForm() {
             <p className="mt-1 text-xs text-muted-foreground">
               Your scroll has been received. Demo class links arrive on WhatsApp before the 5th.
             </p>
+
+            {/* Bring Your Squad Viral Loop */}
+            {(() => {
+              const inviteUrl = buildSquadInviteUrl(sent.track, sent.name);
+              const waText = encodeURIComponent(
+                `I just reserved my seat for "${sent.track}" on StudySenpai (₹0 upfront, 2 free live demo classes Mon–Fri 8–10 PM). Join my clan batch here: ${inviteUrl}`,
+              );
+              return (
+                <div className="mt-5 rounded-2xl border border-border/80 bg-background/70 p-4 text-left">
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4 text-accent" />
+                    <span className="font-display text-xs font-black tracking-wide uppercase">
+                      Bring Your Classmate / Squad
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Share this pre-filled link so your friend lands directly on your exact track:
+                  </p>
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                    <a
+                      href={`https://wa.me/?text=${waText}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl neon-surface px-4 py-2.5 text-xs font-black tracking-wide text-primary-foreground shadow-[var(--shadow-neon)] transition-transform hover:scale-[1.01]"
+                    >
+                      <MessageCircle className="h-4 w-4" /> Invite Friend on WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(inviteUrl);
+                        toast.success("Squad invite link copied!");
+                      }}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary/60 px-4 py-2.5 font-mono text-xs font-bold text-foreground transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <Copy className="h-3.5 w-3.5 text-accent" /> Copy Link
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
           </motion.div>
         )}
       </motion.div>
