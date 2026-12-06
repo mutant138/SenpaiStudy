@@ -1,10 +1,10 @@
 # StudySenpai
 
-> Clan-based live coding cohorts run by working software engineers and freelancers. Small live batches, senpai code reviews, zero spam calls, and no upfront fees — students pay only after 2 free live demo classes.
+> Clan-based live coding cohorts run by working software engineers and freelancers. Small live batches, senpai code reviews, zero cold calls, and no upfront fees — students pay only after 2 free live demo classes.
 
 ## Overview
 - **Name**: StudySenpai
-- **Website**: https://studysenpai.lovable.app/
+- **Website**: https://studysenpai.sigmaix.io/
 - **Tagline**: Education by engineers for future builders.
 - **Model**: Live, hands-on "clan" batches (capped seats), not recorded video playlists.
 - **Schedule**: Live sessions Monday to Friday between 8:00 PM and 10:00 PM IST (scheduled flexibly based on student availability).
@@ -14,26 +14,30 @@
 - **Placement Support**: Final class dedicated to ATS-cracking resume building, portfolio curation, and tech interview preparation.
 - **Placement Policy**: Transparent disclaimer — no fake placement guarantees; real engineering merit and interview prep.
 - **Communication Policy**: WhatsApp and Telegram only. Zero cold calls.
-- **Credentials**: Blockchain-verified, tamper-proof certificates verifiable via direct QR scan.
+- **Credentials**: Tamper-proof, blockchain-anchored completion certificates verifiable via direct QR scan for both 1-month tracks and 6-month cohorts.
 
 ## Foundation Roadmap (₹499 per 1-month phase)
 - **Phase 1 — Web Fundamentals**: HTML5, Modern CSS, JavaScript ES6+, DOM Manipulation. Zero experience required.
 - **Phase 2 — Modern Frontend & BaaS**: React.js, State Management, Firebase Auth & Cloud Firestore.
 - **Phase 3 — Backend & Database Mastery**: Node.js, Express.js, MongoDB, REST APIs, Authentication & Security.
+- **Phase 4 — Gen AI & RAG Mastery**: LLM APIs (OpenAI & Gemini), Vector DBs (Chroma/Pinecone), Custom Knowledge-Base RAG, LangChain & Autonomous AI Agents.
+- **Phase 5 — Blockchain & Solidity Mastery**: Solidity, EVM Architecture, ERC-20 & ERC-721 (NFT) Contracts, OpenZeppelin, Hardhat Testing & Testnet Deployment, Ethers.js / Web3 dApp Integration.
+- **Phase 6 — Rust Language Mastery**: Ownership & Borrowing, Lifetimes, Traits & Generics, Fearless Concurrency, Tokio Async, Axum REST APIs & High-Speed CLI Tooling.
+- **Phase 7 — Networking & Kali Linux Mastery**: TCP/IP & Subnetting, Kali Linux Workbench, Nmap & Wireshark Packet Analysis, Netcat Sockets, DNS & TLS 1.3, Nginx Reverse Proxies, Firewalls & Network Hardening (ethical local-lab & defense-first).
 
 ## Advanced Tracks (₹499 per phase)
 - **Track A — Web3 & Blockchain Engineering**: Solidity, Smart Contracts, Hardhat, Contract Deployment, Testnets, ERC Tokens, OpenZeppelin.
 - **Track B — Generative AI & Autonomous Systems**: RAG Frameworks, LLM Application Building, Local LLMs, Cloud LLMs, Agentic Tools (OpenClaw).
 
-## Flagship 6-Month Cohorts (Coming Soon)
+## Flagship 6-Month Cohorts (Live Now)
 - 6-Month Full Stack MERN Clan
 - 6-Month Gen AI Full Stack Clan
 - 6-Month Web3 Full Stack Clan
 
 ## Free Community & Resources
-- **Academy Vault**: https://studysenpai.lovable.app/academy (Free visual guides on CPU processing, x86 vs ARM architecture, DNS & TCP internet routing, Stack vs Heap memory, and browser rendering engines)
+- **Academy Vault**: https://studysenpai.sigmaix.io/academy (Free visual guides on CPU processing, x86 vs ARM architecture, DNS & TCP internet routing, Stack vs Heap memory, and browser rendering engines)
 - **Telegram Squad**: https://t.me/+E0V2bpCg3LUzYjZl (Free study roadmaps, cheat sheets, open-source project support)
 - **WhatsApp Broadcast Channel**: https://whatsapp.com/channel/0029VbDhrSV3mFY7c5rblX2V (Clan announcements & study material alerts)
 
 ## Admissions & Contact
-Students can reserve seats via the admission form on the homepage: https://studysenpai.lovable.app/#join
+Students can reserve seats via the admission form on the homepage: https://studysenpai.sigmaix.io/#join

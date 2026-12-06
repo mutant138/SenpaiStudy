@@ -54,4 +54,4 @@ User-agent: *
 Allow: /
 
 # Sitemap Location
-Sitemap: https://studysenpai.lovable.app/sitemap.xml
+Sitemap: https://studysenpai.sigmaix.io/sitemap.xml

@@ -18,22 +18,26 @@ import { HERO_LABS } from "@/components/site/CourseData";
 import { openCourseSyllabus, selectTrackAndEnroll } from "@/lib/trackSelection";
 import heroImg from "@/assets/hero.jpg";
 
+const SITE_URL = "https://studysenpai.sigmaix.io";
+const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
       name: "StudySenpai",
-      url: "https://studysenpai.lovable.app/",
-      description: "Clan-based live coding cohorts for developers in India.",
+      url: `${SITE_URL}/`,
+      description: "Clan-based live coding cohorts for developers in India (Tamil & English).",
       inLanguage: ["en", "ta"],
     },
     {
       "@type": "EducationalOrganization",
       name: "StudySenpai",
-      url: "https://studysenpai.lovable.app/",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/apple-touch-icon.png`,
       description:
-        "Clan-based live coding cohorts led by working software engineers. Learn full stack web development, Web3 and Generative AI with zero upfront fees.",
+        "Clan-based live coding cohorts led by working software engineers. Learn Full Stack, Gen AI, Web3, Rust, and Networking with Kali Linux from ₹499 with zero upfront fees.",
       slogan: "Education by engineers for future builders.",
       areaServed: "IN",
       knowsLanguage: ["en", "ta"],
@@ -152,34 +156,46 @@ const jsonLd = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "StudySenpai — Live Coding Clans: Full Stack, Web3 & Gen AI" },
+      {
+        title:
+          "StudySenpai — Live Coding Clans: Full Stack, Gen AI, Web3, Rust & Kali Networking",
+      },
       {
         name: "description",
         content:
-          "Live, hands-on coding cohorts led by working engineers. No spam calls, no upfront fees — pay only after 2 free demo classes. Full stack, Web3 and Gen AI tracks from ₹499.",
+          "Live, hands-on coding cohorts in Tamil & English led by working engineers. Pay ₹499 only after 2 free demo classes — Full Stack MERN, Gen AI & RAG, Web3, Rust, and Networking with Kali Linux + QR-verified certificates.",
       },
       {
         name: "keywords",
         content:
-          "live coding classes, full stack course India, MERN cohort, Web3 Solidity course, Generative AI RAG course, affordable coding bootcamp",
+          "live coding classes India, Tamil coding cohort, full stack MERN course ₹499, Rust programming course India, Kali Linux networking course, Generative AI RAG course, Web3 Solidity course, StudySenpai",
       },
-      { property: "og:title", content: "StudySenpai — Master Real-World Engineering" },
+      {
+        property: "og:title",
+        content: "StudySenpai — Live Coding Clans: Full Stack, Gen AI, Web3, Rust & Kali",
+      },
       {
         property: "og:description",
         content:
-          "Small live clans, senpai code reviews, and blockchain-verified credentials. New batches launch on the 5th of every month.",
+          "Small live clans, senpai code reviews, and QR-verified certificates. 2 free demos before you pay ₹499. Batches launch on the 5th of every month.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:site_name", content: "StudySenpai" },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "StudySenpai live engineering cohorts banner" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "StudySenpai — Live Coding Clans" },
       {
         name: "twitter:description",
         content:
-          "Pay only after 2 free live demo classes. Full stack, Web3 and Gen AI tracks from ₹499.",
+          "Pay ₹499 only after 2 free live demo classes. Full Stack, Gen AI, Web3, Rust & Networking + Kali Linux tracks.",
       },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
-    links: [{ rel: "canonical", href: "https://studysenpai.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -231,6 +247,7 @@ function Hero() {
           alt="Anime cyberpunk coders in a neon city"
           width={1536}
           height={1024}
+          fetchPriority="high"
           className="h-full w-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/88 to-background" />

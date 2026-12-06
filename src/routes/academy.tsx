@@ -4,13 +4,16 @@ import { Footer } from "@/components/site/Sections";
 import AcademyHub from "@/components/academy/AcademyHub";
 import { ACADEMY_TOPICS } from "@/components/academy/academyData";
 
+const SITE_URL = "https://studysenpai.sigmaix.io";
+const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+
 const academyJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebPage",
       name: "StudySenpai Academy — Free Computer Science & Engineering Vault",
-      url: "https://studysenpai.lovable.app/academy",
+      url: `${SITE_URL}/academy`,
       description:
         "Learn essential CS & Computer Engineering fundamentals: how CPUs work, x86 vs ARM architecture, internet routing, memory models, and browser rendering.",
       inLanguage: ["en", "ta"],
@@ -61,7 +64,11 @@ export const Route = createFileRoute("/academy")({
           "Free visual guides on CPU processing, x86 vs ARM, internet mechanics, and memory allocation for future engineers.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://studysenpai.lovable.app/academy" },
+      { property: "og:url", content: `${SITE_URL}/academy` },
+      { property: "og:site_name", content: "StudySenpai" },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
@@ -72,8 +79,9 @@ export const Route = createFileRoute("/academy")({
         content:
           "Learn how CPUs work, x86 vs ARM, internet packet journeys, and memory allocation in minutes.",
       },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
-    links: [{ rel: "canonical", href: "https://studysenpai.lovable.app/academy" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/academy` }],
     scripts: [
       {
         type: "application/ld+json",
