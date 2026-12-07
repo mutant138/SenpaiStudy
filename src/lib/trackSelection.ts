@@ -51,12 +51,15 @@ export function resolveTrackParam(param: string | null): string {
   return exact ?? "";
 }
 
-export function buildSquadInviteUrl(track: string, squadName?: string): string {
+export function buildSquadInviteUrl(track: string, squadName?: string, refCode?: string): string {
   const base = "https://studysenpai.sigmaix.io/";
   const params = new URLSearchParams();
   params.set("track", getSlugForTrack(track));
   if (squadName?.trim()) {
     params.set("squad", squadName.trim().split(/\s+/)[0] ?? squadName.trim());
+  }
+  if (refCode?.trim()) {
+    params.set("ref", refCode.trim().toUpperCase());
   }
   return `${base}?${params.toString()}#join`;
 }
@@ -112,11 +115,13 @@ export function useSyllabusModalId() {
 export function useSelectedTrack() {
   const [selectedTrack, setSelectedTrack] = useState<string>(currentSelectedTrack);
   const [squadInviter, setSquadInviter] = useState<string>("");
+  const [initialReferralCode, setInitialReferralCode] = useState<string>("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const resolved = resolveTrackParam(params.get("track"));
     const squad = params.get("squad")?.trim() ?? "";
+    const ref = (params.get("ref") ?? params.get("referral") ?? "").trim().toUpperCase();
 
     if (resolved) {
       currentSelectedTrack = resolved;
@@ -125,7 +130,10 @@ export function useSelectedTrack() {
     if (squad) {
       setSquadInviter(squad);
     }
-    if ((resolved || squad) && window.location.hash === "#join") {
+    if (ref) {
+      setInitialReferralCode(ref);
+    }
+    if ((resolved || squad || ref) && window.location.hash === "#join") {
       setTimeout(() => {
         document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 120);
@@ -146,5 +154,5 @@ export function useSelectedTrack() {
     setSelectedTrack(track);
   };
 
-  return [selectedTrack, updateTrack, squadInviter] as const;
+  return [selectedTrack, updateTrack, squadInviter, initialReferralCode] as const;
 }

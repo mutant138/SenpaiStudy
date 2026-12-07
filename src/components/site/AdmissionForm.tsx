@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FocusEvent, type SyntheticEvent } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type SyntheticEvent } from "react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
 import {
@@ -21,7 +21,7 @@ import {
 } from "@/lib/trackSelection";
 
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbzc2Vi9u844cCSoLEWSG1EdSe2yZVw8nRCyzodq1mOZePvrDgvYR_LXHOEgX3pqHiGc/exec";
+  "https://script.google.com/macros/s/AKfycbwpDMF1JN5z5fpdlMZUVN5Ix5gk1U2a_c3QNRUZngSngETcyet3vZHZhFLLNg9JPNwD/exec";
 
 const years = ["1st Year", "2nd Year", "3rd Year", "4th Year", "Graduated / Working"];
 const languages = ["Tamil", "English"];
@@ -58,11 +58,23 @@ function validateField(key: FieldKey, value: string): string {
 export default function AdmissionForm() {
   const formId = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const [selectedTrack, setSelectedTrack, squadInviter] = useSelectedTrack();
+  const [selectedTrack, setSelectedTrack, squadInviter, initialReferralCode] = useSelectedTrack();
+  const [referralCode, setReferralCode] = useState("");
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
-  const [sent, setSent] = useState<{ name: string; track: string; language: string } | null>(null);
+  const [sent, setSent] = useState<{
+    name: string;
+    track: string;
+    language: string;
+    referralCode: string;
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (initialReferralCode) {
+      setReferralCode(initialReferralCode);
+    }
+  }, [initialReferralCode]);
 
   const isCohort = COHORT_TRACKS.includes(selectedTrack as (typeof COHORT_TRACKS)[number]);
 
@@ -113,6 +125,7 @@ export default function AdmissionForm() {
       formData.append("language", get("language"));
       formData.append("track", get("track"));
       formData.append("goals", get("goals"));
+      formData.append("referralCode", get("referralCode").toUpperCase());
 
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -124,12 +137,14 @@ export default function AdmissionForm() {
         name: get("name"),
         track: get("track"),
         language: get("language"),
+        referralCode: get("referralCode").toUpperCase(),
       };
       setSent(summary);
       toast.success("⚡ Seat reserved, future Senpai!", {
         description: "Watch WhatsApp for your clan links. We never call — promise.",
       });
       form.reset();
+      setReferralCode("");
       setErrors({});
       setTouched({});
     } catch {
@@ -447,6 +462,27 @@ export default function AdmissionForm() {
 
           <div className="sm:col-span-2">
             <label
+              htmlFor={`${formId}-referralCode`}
+              className="mb-2 block text-xs font-bold tracking-widest uppercase"
+            >
+              Referral / Squad Code (optional)
+            </label>
+            <input
+              id={`${formId}-referralCode`}
+              name="referralCode"
+              value={referralCode}
+              onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+              autoCapitalize="characters"
+              spellCheck={false}
+              enterKeyHint="next"
+              maxLength={32}
+              className={`${fieldBase} font-mono tracking-wider uppercase`}
+              placeholder="e.g. SENPAI10 or friend's code"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label
               htmlFor={`${formId}-goals`}
               className="mb-2 block text-xs font-bold tracking-widest uppercase"
             >
@@ -506,7 +542,7 @@ export default function AdmissionForm() {
 
             {/* Bring Your Squad Viral Loop */}
             {(() => {
-              const inviteUrl = buildSquadInviteUrl(sent.track, sent.name);
+              const inviteUrl = buildSquadInviteUrl(sent.track, sent.name, sent.referralCode);
               const waText = encodeURIComponent(
                 `I just reserved my seat for "${sent.track}" on StudySenpai (₹0 upfront, 2 free live demo classes Mon–Fri 8–10 PM). Join my clan batch here: ${inviteUrl}`,
               );
