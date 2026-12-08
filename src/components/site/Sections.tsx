@@ -619,14 +619,17 @@ export function Community() {
       icon: Send,
       title: "Join Official Telegram Squad",
       body: "Free study roadmaps, open-source cheat sheets, open-source project support, developer toolkits, and instant batch updates.",
-      cta: "Open Telegram",
-      href: "https://t.me/+E0V2bpCg3LUzYjZl",
+      cta: "Open in Telegram App",
+      href: "tg://join?invite=E0V2bpCg3LUzYjZl",
+      secondaryCta: "Open in Browser (t.me)",
+      secondaryHref: "https://t.me/+E0V2bpCg3LUzYjZl",
+      note: "On Jio or college Wi-Fi? Use Open in Telegram App (or enable 1.1.1.1 DNS) if t.me is blocked.",
     },
     {
       icon: MessageCircle,
       title: "Join WhatsApp Broadcast Channel",
       body: "Instant clan announcements, free study material alerts, open-source project resources, zero spam, and one-click opt-out.",
-      cta: "Open WhatsApp",
+      cta: "Open WhatsApp Channel",
       href: "https://whatsapp.com/channel/0029VbDhrSV3mFY7c5rblX2V",
     },
   ];
@@ -652,14 +655,33 @@ export function Community() {
                 <h3 className="font-display mt-5 text-xl font-black">{c.title}</h3>
                 <p className="mt-3 text-sm text-muted-foreground">{c.body}</p>
               </div>
-              <a
-                href={c.href}
-                target={c.href.startsWith("http") ? "_blank" : undefined}
-                rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="mt-6 inline-flex w-full items-center justify-center rounded-xl border border-border bg-secondary/50 px-5 py-3 text-sm font-bold transition-colors hover:border-primary hover:bg-secondary"
-              >
-                {c.cta}
-              </a>
+              <div className="mt-6 space-y-2.5">
+                <div className={c.secondaryHref ? "grid gap-2 sm:grid-cols-2" : ""}>
+                  <a
+                    href={c.href}
+                    target={c.href.startsWith("http") ? "_blank" : undefined}
+                    rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="inline-flex w-full items-center justify-center rounded-xl border border-border bg-secondary/50 px-4 py-3 text-xs font-bold transition-colors hover:border-accent hover:text-accent sm:text-sm"
+                  >
+                    {c.cta}
+                  </a>
+                  {c.secondaryHref && c.secondaryCta && (
+                    <a
+                      href={c.secondaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center rounded-xl border border-border/80 bg-background/60 px-4 py-3 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-foreground sm:text-sm"
+                    >
+                      {c.secondaryCta}
+                    </a>
+                  )}
+                </div>
+                {c.note && (
+                  <p className="font-mono text-[11px] leading-relaxed text-muted-foreground">
+                    {c.note}
+                  </p>
+                )}
+              </div>
             </article>
           </Reveal>
         ))}
